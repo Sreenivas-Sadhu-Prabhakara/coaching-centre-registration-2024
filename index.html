@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Coaching centre registration and compliance kit (India) · Open MSME</title>
+  <meta name="description" content="For coaching and test-prep centres in India: pick your state and get its registration document list, a fee-refund, wellbeing, conduct and disclosure policy pack, an age gate for the admission register, and a dated renewal checklist, each rule with its section. Free, and nothing leaves your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Coaching centre registration and compliance kit (India) · Open MSME">
+  <meta property="og:description" content="State-by-state coaching-centre registration documents, policy pack, admission age gate and renewal checklist, with the section behind every line.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">coaching centre kit</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Education · India</div>
+        <h1>Coaching centre registration and compliance kit</h1>
+        <p class="lede">Coaching centres are now registered under state law, and each state's rules differ. Choose your state and the kit lists what to file with the registration, drafts the fee-refund, wellbeing, conduct and disclosure policies, checks each admission against the age rule that applies, and dates your registration and renewal deadlines. Every line names the section it comes from, and says when that rule is only a draft or a model.</p>
+        <div class="who">
+          <span class="pill">Coaching and test-prep centres</span>
+          <span class="pill reg">State coaching Acts</span>
+          <span class="pill reg">2024 central guidelines</span>
+          <span class="pill reg">CCPA advertisement rules</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note bad" id="load-error" hidden role="alert"><strong>Your saved kit could not be opened.</strong> <span id="load-error-text"></span> It has not been overwritten. Download it to keep a copy, then discard it to start again, or import a good backup from the Your data tab.
+        <div class="btnrow tight"><button class="btn ghost" type="button" id="download-damaged">Download the damaged data</button><button class="btn ghost" type="button" id="discard-damaged">Discard it</button></div>
+      </div>
+      <div class="note bad" id="save-error" hidden role="alert"><strong>Not saved.</strong> This browser refused to store the kit (private mode, or storage full). Export it from the Your data tab before you close the page.</div>
+
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="tab-centre" aria-controls="panel-centre" aria-selected="true">1 Centre</button>
+        <button type="button" role="tab" id="tab-docs" aria-controls="panel-docs" aria-selected="false" tabindex="-1">2 Documents</button>
+        <button type="button" role="tab" id="tab-policy" aria-controls="panel-policy" aria-selected="false" tabindex="-1">3 Policies</button>
+        <button type="button" role="tab" id="tab-adm" aria-controls="panel-adm" aria-selected="false" tabindex="-1">4 Admissions</button>
+        <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">5 Checklist</button>
+        <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Your data</button>
+      </div>
+
+      <!-- ===================== CENTRE ===================== -->
+      <section id="panel-centre" role="tabpanel" aria-labelledby="tab-centre" class="panel">
+        <div class="cols calc">
+          <section class="card" aria-labelledby="c-h">
+            <h2 id="c-h">Your state and centre</h2>
+            <div class="field">
+              <label for="c-state">State where this branch coaches</label>
+              <select id="c-state"><option value="">Choose…</option></select>
+              <p class="fine">Each branch is registered on its own. States not in the list were not checked by this tool: choose the last option and use your state's own law.</p>
+            </div>
+            <div id="c-status" class="note" hidden></div>
+
+            <div class="row2">
+              <div class="field"><label for="c-name">Centre name</label><input type="text" id="c-name" autocomplete="organization" placeholder="as it will appear on the certificate"></div>
+              <div class="field"><label for="c-proprietor">Proprietor <span class="hint">for the undertaking</span></label><input type="text" id="c-proprietor" autocomplete="name"></div>
+            </div>
+            <div class="field"><label for="c-address">Branch address</label><input type="text" id="c-address" autocomplete="street-address"></div>
+
+            <h3 class="sub">Size and type</h3>
+            <div class="row2">
+              <div class="field"><label for="c-students">Students enrolled at this branch <span class="hint">all batches and modes</span></label><input type="text" id="c-students" inputmode="numeric" placeholder="e.g. 120"><p class="bad-text" id="c-students-err" role="alert"></p></div>
+              <div class="field">
+                <label for="c-existing">Was it running before the state's law came in?</label>
+                <select id="c-existing"><option value="">Choose…</option><option value="yes">Yes, already running</option><option value="no">No, new centre</option></select>
+              </div>
+            </div>
+            <div id="hr-only" hidden>
+              <label class="tick"><input type="checkbox" id="c-competitive"> <span>It coaches for competitive examinations (the Haryana Act covers only these)</span></label>
+              <label class="tick"><input type="checkbox" id="c-home"> <span>It is individual home tuition</span></label>
+            </div>
+            <div class="field" id="lawstart-field" hidden>
+              <label for="c-lawstart" id="c-lawstart-label">Date the Act came into force</label>
+              <input type="date" id="c-lawstart">
+              <p class="fine" id="c-lawstart-hint"></p>
+            </div>
+
+            <h3 class="sub">Registration certificate <span class="hint">once you have one</span></h3>
+            <div class="row2">
+              <div class="field"><label for="c-issue">Issued on</label><input type="date" id="c-issue"></div>
+              <div class="field"><label for="c-expiry">Valid until <span class="hint">as printed</span></label><input type="date" id="c-expiry"></div>
+            </div>
+
+            <h3 class="sub">Rooms, counsellor and timings <span class="hint">used in the checklist and policies</span></h3>
+            <div class="row3">
+              <div class="field"><label for="c-batch">Largest class at one time</label><input type="text" id="c-batch" inputmode="numeric" placeholder="students"></div>
+              <div class="field"><label for="c-area">Its classroom area</label><input type="text" id="c-area" inputmode="decimal"></div>
+              <div class="field"><label for="c-unit">Unit</label><select id="c-unit"><option value="sqm">square metres</option><option value="sqft">square feet</option></select></div>
+            </div>
+            <p class="bad-text" id="c-room-err" role="alert"></p>
+            <div class="row2">
+              <div class="field"><label for="c-counsellor">Counsellor's name</label><input type="text" id="c-counsellor"></div>
+              <div class="field"><label for="c-chours">Counsellor's days and hours</label><input type="text" id="c-chours" placeholder="e.g. Mon to Sat, 2 to 6 pm"></div>
+            </div>
+            <div class="row3">
+              <div class="field"><label for="c-off">Weekly off day</label><input type="text" id="c-off" placeholder="e.g. Sunday"></div>
+              <div class="field"><label for="c-hours">Class hours</label><input type="text" id="c-hours" placeholder="e.g. 4 pm to 8 pm"></div>
+              <div class="field"><label for="c-maxbatch">Most students per batch</label><input type="text" id="c-maxbatch" inputmode="numeric"></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="c-grievance">Grievance contact</label><input type="text" id="c-grievance" placeholder="name, phone or email"></div>
+              <div class="field"><label for="c-website">Website</label><input type="text" id="c-website" inputmode="url"></div>
+            </div>
+            <div class="field" id="ownrefund-field" hidden>
+              <label for="c-ownrefund">Your refund period, in days <span class="hint">your state fixes none that this tool found</span></label>
+              <input type="text" id="c-ownrefund" inputmode="numeric"><p class="bad-text" id="c-ownrefund-err" role="alert"></p>
+            </div>
+          </section>
+
+          <section class="card sticky" aria-labelledby="v-h">
+            <h2 id="v-h">Does the law cover this branch?</h2>
+            <div class="result-primary" id="cov" data-status="none">
+              <div class="k" id="cov-k">Verdict</div>
+              <div class="v small" id="cov-v">Choose your state</div>
+              <div class="sub" id="cov-sub"></div>
+            </div>
+            <ul class="gaps" id="cov-notes"></ul>
+            <p class="fine" id="cov-basis"></p>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="f-h" id="figs-card">
+          <h2 id="f-h">Figures this kit uses for your state</h2>
+          <p class="fine">Open each source and tick a figure once you have checked it against the current rules. Until every figure is ticked, the documents, policies and checklist print stamped DRAFT. A figure that was not found is shown as not found; it is never filled in from another state.</p>
+          <div id="figs"></div>
+        </section>
+      </section>
+
+      <!-- ===================== DOCUMENTS ===================== -->
+      <section id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" class="panel" hidden>
+        <section class="card printable" aria-labelledby="d-h">
+          <div class="stamp" data-stamp hidden></div>
+          <h2 id="d-h">Registration document set</h2>
+          <p class="needstate">Choose your state on the Centre tab first.</p>
+          <div id="docs"></div>
+          <div class="btnrow"><button class="btn ghost" type="button" id="print-docs">Print / Save PDF</button></div>
+        </section>
+      </section>
+
+      <!-- ===================== POLICIES ===================== -->
+      <section id="panel-policy" role="tabpanel" aria-labelledby="tab-policy" class="panel" hidden>
+        <section class="card printable" aria-labelledby="p-h" id="policy-card">
+          <div class="stamp" data-stamp hidden></div>
+          <h2 id="p-h">Policy pack</h2>
+          <p class="needstate">Choose your state on the Centre tab first.</p>
+          <div id="policies"></div>
+          <div class="btnrow"><button class="btn ghost" type="button" id="print-policy">Print / Save PDF</button></div>
+        </section>
+
+        <section class="card" aria-labelledby="r-h" id="refund-card">
+          <h2 id="r-h">Refund for one student who leaves midway</h2>
+          <p class="fine">Amounts in rupees. Nothing here is saved: it is a working sheet for one case.</p>
+          <div class="row2">
+            <div class="field"><label for="r-fee">Course fee</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="r-fee" inputmode="decimal"></div></div>
+            <div class="field"><label for="r-paid">Course fee paid so far</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="r-paid" inputmode="decimal"></div></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="r-hfee">Hostel and mess fee <span class="hint">optional</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="r-hfee" inputmode="decimal"></div></div>
+            <div class="field"><label for="r-hpaid">Hostel and mess paid</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="r-hpaid" inputmode="decimal"></div></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="r-start">Course starts</label><input type="date" id="r-start"></div>
+            <div class="field"><label for="r-end">Course ends</label><input type="date" id="r-end"></div>
+            <div class="field"><label for="r-left">Student left on</label><input type="date" id="r-left"></div>
+          </div>
+          <div class="result-primary" id="r-out" data-status="none">
+            <div class="k">Refund due</div>
+            <div class="v" id="r-v">—</div>
+            <div class="sub" id="r-sub"></div>
+          </div>
+          <ul class="gaps" id="r-lines"></ul>
+        </section>
+      </section>
+
+      <!-- ===================== ADMISSIONS ===================== -->
+      <section id="panel-adm" role="tabpanel" aria-labelledby="tab-adm" class="panel" hidden>
+        <section class="card" aria-labelledby="a-h">
+          <h2 id="a-h">Admission register</h2>
+          <p class="needstate">Choose your state on the Centre tab first.</p>
+          <div class="note" id="a-rule"></div>
+          <label class="tick" id="a-policy-wrap" hidden><input type="checkbox" id="a-policy"> <span>Apply the 2024 central guidelines' rule (16 years and Class 10 passed) as this centre's own policy</span></label>
+
+          <h3 class="sub" id="a-form-h">New admission</h3>
+          <div class="note" id="a-correcting" hidden></div>
+          <div class="row2">
+            <div class="field"><label for="a-name">Student's name</label><input type="text" id="a-name" autocomplete="off"></div>
+            <div class="field"><label for="a-course">Course or batch</label><input type="text" id="a-course" autocomplete="off"></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="a-dob">Date of birth</label><input type="date" id="a-dob"></div>
+            <div class="field"><label for="a-date">Date of admission</label><input type="date" id="a-date"></div>
+            <div class="field"><label for="a-sec">Class 10 examination</label>
+              <select id="a-sec"><option value="unknown">Not known</option><option value="yes">Passed</option><option value="no">Not passed</option></select></div>
+          </div>
+          <div class="row2" id="a-consent-row">
+            <div class="field"><label for="a-guardian">Parent or guardian</label><input type="text" id="a-guardian" autocomplete="off"></div>
+            <div class="field"><label for="a-consent">Written consent dated <span class="hint">where the rule needs it</span></label><input type="date" id="a-consent"></div>
+          </div>
+          <div class="field" id="a-reason-wrap" hidden><label for="a-reason">Reason for the correction</label><input type="text" id="a-reason" autocomplete="off"></div>
+          <div class="result-primary" id="a-gate" data-status="none" aria-live="polite">
+            <div class="k">Age check</div>
+            <div class="v small" id="a-gate-v">—</div>
+            <ul class="gaps" id="a-gate-why"></ul>
+          </div>
+          <ul class="gaps" id="a-alike"></ul>
+          <div class="btnrow">
+            <button class="btn primary" type="button" id="a-save">Record admission</button>
+            <button class="btn ghost" type="button" id="a-cancel" hidden>Cancel correction</button>
+          </div>
+          <p class="bad-text" id="a-err" role="alert"></p>
+          <p class="fine">Entries are never edited or deleted. A correction or a strike-out is a new entry that names the one it changes and the reason, and both stay in the register. The time each entry was recorded is set by this device and kept apart from the date of admission you type.</p>
+        </section>
+
+        <section class="card" aria-labelledby="reg-h">
+          <h2 id="reg-h">Register</h2>
+          <div id="reg"></div>
+          <div class="btnrow"><button class="btn ghost" type="button" id="a-csv">Download register (CSV)</button></div>
+          <p class="fine" id="a-csv-msg" role="status"></p>
+        </section>
+      </section>
+
+      <!-- ===================== CHECKLIST ===================== -->
+      <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" class="panel" hidden>
+        <section class="card printable" aria-labelledby="k-h">
+          <div class="stamp" data-stamp hidden></div>
+          <h2 id="k-h">Renewal and compliance checklist</h2>
+          <p class="needstate">Choose your state on the Centre tab first.</p>
+          <div class="result-primary" id="k-sum" data-status="none"><div class="k" id="k-today">Today</div><div class="v small" id="k-v">—</div></div>
+          <ul class="chklist" id="checks"></ul>
+          <div class="btnrow"><button class="btn ghost" type="button" id="print-check">Print / Save PDF</button></div>
+        </section>
+      </section>
+
+      <!-- ===================== DATA ===================== -->
+      <section id="panel-data" role="tabpanel" aria-labelledby="tab-data" class="panel" hidden>
+        <section class="card" aria-labelledby="dt-h">
+          <h2 id="dt-h">Your data</h2>
+          <p>The kit is saved in this browser's local storage, on this device only. The page makes no network requests. The admission register holds students' names, dates of birth and guardians' names, often of minors: anyone who uses this browser profile, or gets a file you export, can read it. Other tabs of this browser see the same kit; other devices do not.</p>
+          <div class="btnrow">
+            <button class="btn ghost" type="button" id="export">Export a backup (JSON)</button>
+            <label class="btn ghost filelabel" for="import">Import a backup</label>
+            <input type="file" id="import" accept="application/json,.json" class="sr">
+            <button class="btn ghost" type="button" id="reset-all">Clear everything</button>
+          </div>
+          <p class="fine" id="data-msg" role="status"></p>
+        </section>
+      </section>
+
+      <section class="prose">
+        <h2>What this kit does not do</h2>
+        <p>It does not register your centre, file anything, or make your centre compliant. It reads the rules it names and nothing else: states not in the list were not checked, Madhya Pradesh and Haryana's rules were read only in reports, the Rajasthan Act's start date was not confirmed, and Maharashtra's law is still a draft. The undertaking and policy wording is this tool's own drafting from the sections cited, not a prescribed form. Check every figure with your District Committee or Authority before you file.</p>
+        <h2>Related Open MSME tools</h2>
+        <ul>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/admission-intake-document-checklist/">Admission intake, document checklist and merit-list builder</a>, for running a full admission season.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/fee-installment-dropout-risk-tracker/">Fee instalment and dropout-risk tracker</a>, for following up the instalments a refund policy allows.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/rules.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

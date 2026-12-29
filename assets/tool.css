@@ -1,0 +1,104 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. Sizes live here, never in inline styles (the CSP blocks them). */
+.row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+@media (max-width:620px){ .row2, .row3 { grid-template-columns:1fr; } }
+.cols > *, .row2 > *, .row3 > * { min-width:0; }
+section.card + section.card { margin-top:22px; }
+.cols + section.card { margin-top:0; }
+h3.sub { font-size:.95rem; margin:20px 0 8px; }
+h3.sub .hint { font-weight:400; color:var(--ink-3); font-size:.78rem; }
+.fine { font-size:.8rem; color:var(--ink-3); margin:6px 0 12px; }
+.fine.warn { border-left:3px solid var(--warn); padding-left:8px; color:var(--ink-2); }
+.note.bad { border-left-color:var(--bad); color:var(--ink-2); }
+.note strong { color:var(--ink); }
+.bad-text { color:var(--bad); font-size:.85rem; margin:4px 0; }
+.bad-text:empty { display:none; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+[hidden], .btnrow[hidden] { display:none !important; }
+.btnrow.tight { margin-top:8px; }
+.btn.small { padding:6px 10px; font-size:.8rem; }
+.filelabel { display:inline-block; cursor:pointer; }
+input[type=date] {
+  width:100%; font:inherit; font-size:.95rem; padding:10px 13px; border-radius:9px;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink);
+}
+input[type=date]:focus { outline:2px solid var(--tool); outline-offset:1px; border-color:var(--tool); }
+.tick { display:flex; align-items:flex-start; gap:8px; font-size:.86rem; color:var(--ink-2); cursor:pointer; margin:6px 0; }
+.tick input { width:17px; height:17px; margin-top:2px; accent-color:var(--tool); flex:none; }
+
+/* tabs */
+.tabs { display:flex; gap:6px; flex-wrap:wrap; margin:22px 0 0; border-bottom:1px solid var(--line); }
+.tabs [role=tab] { font:inherit; font-size:.9rem; font-weight:600; cursor:pointer; padding:10px 14px; border:1px solid transparent; border-bottom:none;
+  border-radius:9px 9px 0 0; background:none; color:var(--ink-2); margin-bottom:-1px; }
+.tabs [role=tab][aria-selected=true] { background:var(--surface); border-color:var(--line); color:var(--ink); box-shadow:inset 0 3px 0 var(--tool); }
+.tabs [role=tab]:focus-visible { outline:2px solid var(--tool); outline-offset:2px; }
+@media (max-width:480px){ .tabs [role=tab] { padding:8px 10px; font-size:.84rem; } }
+.panel { padding-top:4px; }
+.panel > section.card:first-child { margin-top:22px; }
+.panel > .cols { padding-top:22px; }
+
+/* verdict boxes */
+.result-primary .v.small { font-size:1.25rem; line-height:1.25; }
+.result-primary[data-status="none"] { background:var(--surface-2); border-color:var(--line-2); }
+.result-primary[data-status="none"] .v { color:var(--ink-3); }
+.result-primary[data-status="blocked"], .result-primary[data-status="draft"] { background:color-mix(in srgb,var(--warn) 10%,var(--surface)); border-color:color-mix(in srgb,var(--warn) 45%,var(--line)); }
+.result-primary[data-status="blocked"] .v { color:var(--bad); }
+.result-primary[data-status="draft"] .v { color:var(--ink); }
+.result-primary .k { font-weight:700; color:var(--ink-2); font-family:var(--mono); text-transform:uppercase; letter-spacing:.03em; }
+.gaps { margin:4px 0 12px; padding-left:18px; font-size:.86rem; color:var(--ink-2); }
+.gaps li { margin:4px 0; }
+.gaps li.fine { margin:4px 0; }
+
+/* figures */
+.fig { border-top:1px solid var(--line); padding:10px 0; }
+.fig-top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:.9rem; }
+.fig-label { color:var(--ink); flex:1 1 16rem; }
+.fig-val { font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600; }
+.fig.missing .fig-val { color:var(--bad); }
+.fig-meta { margin:4px 0 0; font-size:.8rem; color:var(--ink-3); overflow-wrap:anywhere; }
+
+/* documents and policies */
+.lead-line { margin:0 0 6px; color:var(--ink-2); }
+.doclist, .policy { padding-left:22px; margin:6px 0 12px; }
+.doclist li, .policy li { margin:8px 0; color:var(--ink); font-size:.92rem; }
+.doclist .ref, .policy .basis { display:block; font-size:.76rem; color:var(--ink-3); margin-top:2px; overflow-wrap:anywhere; }
+.policy .basis.b-req { color:var(--ink-2); font-weight:600; }
+.policy .basis.b-advisory { color:var(--ink-2); font-style:italic; }
+.undertaking { border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; background:var(--surface-2); font-size:.92rem; }
+.undertaking ol { padding-left:22px; }
+.undertaking li { margin:6px 0; }
+.undertaking .sign { margin-top:18px; color:var(--ink-2); overflow-wrap:anywhere; }
+.stamp { font-family:var(--mono); font-size:.8rem; font-weight:700; letter-spacing:.02em; color:var(--bad); border:2px solid var(--bad); border-radius:8px; padding:8px 10px; margin:0 0 14px; }
+
+/* register: one card per student, labels beside values, stacking on a phone */
+.reg { list-style:none; margin:0; padding:0; }
+.reg-row { border:1px solid var(--line); border-left:4px solid var(--tool); border-radius:var(--radius); padding:12px 14px; margin:0 0 12px; }
+.reg-row.void { border-left-color:var(--bad); background:var(--surface-2); }
+.reg-row.void .reg-head strong { text-decoration:line-through; }
+.reg-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.reg-dl { display:grid; grid-template-columns:max-content 1fr; gap:2px 14px; margin:8px 0 4px; font-size:.86rem; }
+.reg-dl dt { color:var(--ink-3); }
+.reg-dl dd { margin:0; color:var(--ink); overflow-wrap:anywhere; }
+@media (max-width:480px){ .reg-dl { grid-template-columns:1fr; } .reg-dl dd { margin-bottom:6px; } }
+.chip { font-family:var(--mono); font-size:.7rem; padding:2px 8px; border-radius:999px; border:1px solid var(--line-2); white-space:nowrap; color:var(--ink-2); }
+.chip.bad, .chip.st-overdue { color:var(--bad); border-color:color-mix(in srgb,var(--bad) 45%,var(--line)); font-weight:700; }
+.chip.st-unknown, .chip.st-open { color:var(--ink); border-color:var(--warn); }
+
+/* checklist */
+.chklist { list-style:none; margin:0; padding:0; }
+.chk { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:10px 0; border-top:1px solid var(--line); align-items:start; }
+.chk .tick { margin:0; }
+.chk-text { font-size:.92rem; color:var(--ink); }
+.chk-src { grid-column:1 / -1; font-size:.76rem; color:var(--ink-3); margin:0 0 0 25px; overflow-wrap:anywhere; }
+.chk.st-overdue { border-left:3px solid var(--bad); padding-left:8px; }
+.chk.st-warn .chk-src { color:var(--bad); }
+
+/* print: only the chosen part, with its DRAFT stamp */
+@media print {
+  body > main > .wrap > *, .hero { display:none !important; }
+  body[data-print="docs"] #panel-docs, body[data-print="policy"] #panel-policy, body[data-print="check"] #panel-check { display:block !important; }
+  body[data-print="policy"] #refund-card { display:none !important; }
+  .printable .btnrow, .needstate { display:none !important; }
+  .stamp { color:#b91c1c; border-color:#b91c1c; }
+  .policy li, .doclist li, .chk { break-inside:avoid; }
+  .undertaking { background:none; }
+}
