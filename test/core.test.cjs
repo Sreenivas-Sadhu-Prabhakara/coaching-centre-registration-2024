@@ -343,3 +343,44 @@ test("documents: each state lists its documents with sections; the undertaking i
   assert.equal(C.documents("HR", {}).undertaking, null);
   assert.ok(C.documents("JH", {}).undertaking.lines.some((l) => /written informed consent/.test(l)));
 });
+
+/* ---------- found in review ---------- */
+test("review: a tick for one renewal does not mark the next renewal done", () => {
+  const c = Object.assign(C.emptyState().centre, { state: "JH", existing: "no", expiry: "2027-03-01" });
+  const first = C.checklist("JH", c, {}, TODAY).items.find((i) => /^renew/.test(i.id));
+  assert.equal(first.state, "overdue"); // apply by 1 Sep 2026
+  const ticks = { ["JH:" + first.id]: true };
+  assert.equal(C.checklist("JH", c, ticks, TODAY).items.find((i) => /^renew/.test(i.id)).state, "done");
+  c.expiry = "2032-03-01"; // renewed: the new certificate's expiry is entered
+  const next = C.checklist("JH", c, ticks, "2031-12-29").items.find((i) => /^renew/.test(i.id));
+  assert.equal(next.state, "overdue", "the next renewal, due by 1 Sep 2031, must not read as done");
+});
+
+test("review: a ticked state checklist item stays with its own wording when the list changes", () => {
+  const c = Object.assign(C.emptyState().centre, { state: "RJ", existing: "no" });
+  const fire = C.checklist("RJ", c, {}, TODAY).items.find((i) => /Fire and Building Safety/.test(i.text));
+  const ticks = { ["RJ:" + fire.id]: true };
+  const saved = R.STATES.RJ.checklist;
+  try {
+    R.STATES.RJ.checklist = [["A new item added at the top by a rules update", "s.1"]].concat(saved);
+    const items = C.checklist("RJ", c, ticks, TODAY).items;
+    assert.equal(items.find((i) => /A new item/.test(i.text)).state, "open");
+    assert.equal(items.find((i) => /Fire and Building Safety/.test(i.text)).state, "done");
+    assert.equal(items.filter((i) => i.state === "done").length, 1);
+  } finally { R.STATES.RJ.checklist = saved; }
+});
+
+test("review: a consent dated before the student was born is refused", () => {
+  const g = C.gate(C.gateRule("JH", true), { name: "A", dob: "2011-03-10", admitted: "2026-12-28", secondary: "no", guardian: "P", consentDate: "1900-01-01" }, TODAY);
+  assert.equal(g.decision, "error");
+  assert.ok(g.errors.some((e) => /before the student's date of birth/.test(e)));
+});
+
+test("review: the page and README do not claim no delete path while Clear everything and Import replace the register", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  for (const f of ["index.html", "README.md"]) {
+    const text = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+    assert.doesNotMatch(text, /never edited or deleted|no edit and no delete/, f);
+    assert.match(text, /replace the whole register/, f);
+  }
+});

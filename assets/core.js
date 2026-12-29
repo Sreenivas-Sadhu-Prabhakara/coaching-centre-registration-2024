@@ -139,6 +139,7 @@
     if (validDate(d.admitted) && d.admitted > today) errors.push("The date of admission (" + nice(d.admitted) + ") is after today (" + nice(today) + "). Record an admission on or after the day it happens.");
     if (validDate(d.dob) && validDate(d.admitted) && d.dob >= d.admitted) errors.push("The date of birth is not before the date of admission.");
     if (d.consentDate && !validDate(d.consentDate)) errors.push("The consent date is not a date.");
+    if (validDate(d.consentDate) && validDate(d.dob) && d.consentDate < d.dob) errors.push("The consent date (" + nice(d.consentDate) + ") is before the student's date of birth: check both dates.");
     if (validDate(d.consentDate) && validDate(d.admitted) && d.consentDate > d.admitted) errors.push("Consent dated after the admission does not cover it: consent must be given on or before the date of admission.");
     if (errors.length) return { decision: "error", ok: false, age: null, reasons: [], errors: errors };
     var age = ageOn(d.dob, d.admitted);
@@ -432,13 +433,14 @@
     else add("existing-q", "Answer 'was the centre running before the law came in?' on the Centre tab", "—", { unknown: true });
     var rn = renewal(code, centre.issue, centre.expiry);
     if (rn.expiry) {
-      add("renew", "Apply for renewal" + (rn.applyBy ? " by " + nice(rn.applyBy) : "") + (rn.estimated ? " (expiry estimated)" : ""), rn.text.join(" "), { due: rn.applyBy || rn.expiry });
+      // keyed to this certificate: a tick for one renewal must not mark the next one done
+      add("renew:" + rn.expiry, "Apply for renewal" + (rn.applyBy ? " by " + nice(rn.applyBy) : "") + (rn.estimated ? " (expiry estimated)" : ""), rn.text.join(" "), { due: rn.applyBy || rn.expiry });
     } else if (validDate(centre.issue) || validDate(centre.expiry) || centre.existing) add("renew", "Renewal date", rn.text.join(" "), { unknown: true });
     var cs = counsellors(code, centre.students);
     add("counsellor", cs.need != null ? "Engage " + cs.need + " counsellor" + (cs.need > 1 ? "s" : "") : "Counselling system in place", cs.text + " (" + cs.ref + ")", { unknown: cs.need == null && st.counsellor.mode === "per" });
     var ar = area(code, centre.batch, centre.areaH, centre.areaUnit);
     if (ar.status !== "none") add("area", "Floor area per student", ar.text, { unknown: ar.status === "unknown", warn: ar.status === "short" });
-    st.checklist.forEach(function (c, i) { add("s" + i, c[0], c[1]); });
+    st.checklist.forEach(function (c) { add("s:" + c[0], c[0], c[1]); }); // by wording, not position: a rules update must not move a tick
     add("policies", "Fee and refund, wellbeing and conduct policies published on the website and notice board, and in the prospectus", "Policies tab");
     add("ads", "Advertisements checked against the CCPA coaching guidelines: " + R.CCPA.rules.join(" "), R.CCPA.ref);
     var open = items.filter(function (x) { return x.state === "open"; }).length, over = items.filter(function (x) { return x.state === "overdue"; }).length, unk = items.filter(function (x) { return x.state === "unknown"; }).length;
